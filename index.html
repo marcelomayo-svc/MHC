@@ -1,0 +1,1240 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.01//EN" "http://www.w3.org/TR/html4/strict.dtd">
+<html>
+<head>
+  <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+  <meta http-equiv="Content-Style-Type" content="text/css">
+  <title></title>
+  <meta name="Generator" content="Cocoa HTML Writer">
+  <meta name="CocoaVersion" content="2685.3">
+  <style type="text/css">
+    p.p1 {margin: 0.0px 0.0px 0.0px 0.0px; font: 14.7px Arial; -webkit-text-stroke: #000000}
+    p.p2 {margin: 0.0px 0.0px 0.0px 0.0px; font: 12.0px Times; -webkit-text-stroke: #000000; min-height: 14.0px}
+    span.s1 {font-kerning: none}
+  </style>
+</head>
+<body>
+<p class="p1"><span class="s1">&lt;!doctype html&gt;</span></p>
+<p class="p1"><span class="s1">&lt;html lang="en"&gt;</span></p>
+<p class="p1"><span class="s1">&lt;head&gt;</span></p>
+<p class="p1"><span class="s1">  &lt;meta charset="utf-8" /&gt;</span></p>
+<p class="p1"><span class="s1">  &lt;meta name="viewport" content="width=device-width, initial-scale=1" /&gt;</span></p>
+<p class="p1"><span class="s1">  &lt;meta name="description" content="A Must-Have AirBNB Starter Kit — Free 1-hour in-person workshop for Airbnb &amp; staycation hosts." /&gt;</span></p>
+<p class="p1"><span class="s1">  &lt;title&gt;A Must-Have AirBNB Starter Kit — Free Workshop&lt;/title&gt;</span></p>
+<p class="p1"><span class="s1">  &lt;style&gt;</span></p>
+<p class="p1"><span class="s1">    :root{</span></p>
+<p class="p1"><span class="s1">      --bg:#0b1020;</span></p>
+<p class="p1"><span class="s1">      --card:#0f1733;</span></p>
+<p class="p1"><span class="s1">      --text:#e9ecf5;</span></p>
+<p class="p1"><span class="s1">      --muted:#aab2d5;</span></p>
+<p class="p1"><span class="s1">      --line:rgba(255,255,255,.10);</span></p>
+<p class="p1"><span class="s1">      --brand:#7c5cff;</span></p>
+<p class="p1"><span class="s1">      --brand2:#2ee6a6;</span></p>
+<p class="p1"><span class="s1">      --danger:#ff5c7a;</span></p>
+<p class="p1"><span class="s1">      --shadow: 0 12px 30px rgba(0,0,0,.35);</span></p>
+<p class="p1"><span class="s1">      --radius: 18px;</span></p>
+<p class="p1"><span class="s1">      --max: 420px;</span></p>
+<p class="p1"><span class="s1">    }</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1">    *{box-sizing:border-box;}</span></p>
+<p class="p1"><span class="s1">    html,body{height:100%;}</span></p>
+<p class="p1"><span class="s1">    body{</span></p>
+<p class="p1"><span class="s1">      margin:0;</span></p>
+<p class="p1"><span class="s1">      font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, "Apple Color Emoji","Segoe UI Emoji";</span></p>
+<p class="p1"><span class="s1">      color:var(--text);</span></p>
+<p class="p1"><span class="s1">      background:</span></p>
+<p class="p1"><span class="s1">        radial-gradient(900px 400px at 10% -10%, rgba(124,92,255,.35), transparent 60%),</span></p>
+<p class="p1"><span class="s1">        radial-gradient(700px 350px at 90% 10%, rgba(46,230,166,.18), transparent 55%),</span></p>
+<p class="p1"><span class="s1">        radial-gradient(900px 450px at 50% 110%, rgba(255,92,122,.10), transparent 60%),</span></p>
+<p class="p1"><span class="s1">        var(--bg);</span></p>
+<p class="p1"><span class="s1">      line-height:1.35;</span></p>
+<p class="p1"><span class="s1">      -webkit-font-smoothing: antialiased;</span></p>
+<p class="p1"><span class="s1">      text-rendering: optimizeLegibility;</span></p>
+<p class="p1"><span class="s1">    }</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1">    a{color:inherit;}</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1">    .wrap{</span></p>
+<p class="p1"><span class="s1">      max-width: var(--max);</span></p>
+<p class="p1"><span class="s1">      margin: 0 auto;</span></p>
+<p class="p1"><span class="s1">      padding: 18px 14px 110px;</span></p>
+<p class="p1"><span class="s1">    }</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1">    /* Sticky top CTA (mobile-first) */</span></p>
+<p class="p1"><span class="s1">    .topbar{</span></p>
+<p class="p1"><span class="s1">      position: sticky;</span></p>
+<p class="p1"><span class="s1">      top: 0;</span></p>
+<p class="p1"><span class="s1">      z-index: 50;</span></p>
+<p class="p1"><span class="s1">      backdrop-filter: blur(10px);</span></p>
+<p class="p1"><span class="s1">      background: rgba(11,16,32,.65);</span></p>
+<p class="p1"><span class="s1">      border-bottom: 1px solid var(--line);</span></p>
+<p class="p1"><span class="s1">    }</span></p>
+<p class="p1"><span class="s1">    .topbar-inner{</span></p>
+<p class="p1"><span class="s1">      max-width: var(--max);</span></p>
+<p class="p1"><span class="s1">      margin: 0 auto;</span></p>
+<p class="p1"><span class="s1">      padding: 10px 14px;</span></p>
+<p class="p1"><span class="s1">      display:flex;</span></p>
+<p class="p1"><span class="s1">      align-items:center;</span></p>
+<p class="p1"><span class="s1">      justify-content:space-between;</span></p>
+<p class="p1"><span class="s1">      gap: 10px;</span></p>
+<p class="p1"><span class="s1">    }</span></p>
+<p class="p1"><span class="s1">    .badge{</span></p>
+<p class="p1"><span class="s1">      font-size:12px;</span></p>
+<p class="p1"><span class="s1">      color:var(--muted);</span></p>
+<p class="p1"><span class="s1">      border:1px solid var(--line);</span></p>
+<p class="p1"><span class="s1">      padding:6px 10px;</span></p>
+<p class="p1"><span class="s1">      border-radius:999px;</span></p>
+<p class="p1"><span class="s1">      background: rgba(255,255,255,.03);</span></p>
+<p class="p1"><span class="s1">      white-space:nowrap;</span></p>
+<p class="p1"><span class="s1">    }</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1">    .btn{</span></p>
+<p class="p1"><span class="s1">      display:inline-flex;</span></p>
+<p class="p1"><span class="s1">      align-items:center;</span></p>
+<p class="p1"><span class="s1">      justify-content:center;</span></p>
+<p class="p1"><span class="s1">      gap:10px;</span></p>
+<p class="p1"><span class="s1">      font-weight:700;</span></p>
+<p class="p1"><span class="s1">      border-radius:999px;</span></p>
+<p class="p1"><span class="s1">      padding: 12px 14px;</span></p>
+<p class="p1"><span class="s1">      border: 1px solid rgba(255,255,255,.10);</span></p>
+<p class="p1"><span class="s1">      background: linear-gradient(135deg, rgba(124,92,255,1), rgba(46,230,166,1));</span></p>
+<p class="p1"><span class="s1">      color:#081025;</span></p>
+<p class="p1"><span class="s1">      box-shadow: 0 10px 24px rgba(124,92,255,.22);</span></p>
+<p class="p1"><span class="s1">      text-decoration:none;</span></p>
+<p class="p1"><span class="s1">      cursor:pointer;</span></p>
+<p class="p1"><span class="s1">      user-select:none;</span></p>
+<p class="p1"><span class="s1">    }</span></p>
+<p class="p1"><span class="s1">    .btn:active{transform: translateY(1px);}</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1">    .btn.secondary{</span></p>
+<p class="p1"><span class="s1">      background: rgba(255,255,255,.06);</span></p>
+<p class="p1"><span class="s1">      color: var(--text);</span></p>
+<p class="p1"><span class="s1">      border: 1px solid var(--line);</span></p>
+<p class="p1"><span class="s1">      box-shadow:none;</span></p>
+<p class="p1"><span class="s1">    }</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1">    /* Sections */</span></p>
+<p class="p1"><span class="s1">    section{margin: 14px 0;}</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1">    .card{</span></p>
+<p class="p1"><span class="s1">      background: rgba(15,23,51,.75);</span></p>
+<p class="p1"><span class="s1">      border: 1px solid var(--line);</span></p>
+<p class="p1"><span class="s1">      border-radius: var(--radius);</span></p>
+<p class="p1"><span class="s1">      padding: 16px;</span></p>
+<p class="p1"><span class="s1">      box-shadow: var(--shadow);</span></p>
+<p class="p1"><span class="s1">      overflow:hidden;</span></p>
+<p class="p1"><span class="s1">    }</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1">    .hero{</span></p>
+<p class="p1"><span class="s1">      position: relative;</span></p>
+<p class="p1"><span class="s1">      padding: 0;</span></p>
+<p class="p1"><span class="s1">      border-radius: var(--radius);</span></p>
+<p class="p1"><span class="s1">      overflow: hidden;</span></p>
+<p class="p1"><span class="s1">    }</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1">    /* Premium landscape hero */</span></p>
+<p class="p1"><span class="s1">    .hero-premium{</span></p>
+<p class="p1"><span class="s1">      position: relative;</span></p>
+<p class="p1"><span class="s1">      display: grid;</span></p>
+<p class="p1"><span class="s1">      grid-template-columns: 1.18fr .82fr;</span></p>
+<p class="p1"><span class="s1">      min-height: 280px;</span></p>
+<p class="p1"><span class="s1">      background:</span></p>
+<p class="p1"><span class="s1">        radial-gradient(900px 340px at 15% 10%, rgba(124,92,255,.42), transparent 60%),</span></p>
+<p class="p1"><span class="s1">        radial-gradient(700px 300px at 92% 70%, rgba(46,230,166,.18), transparent 55%),</span></p>
+<p class="p1"><span class="s1">        linear-gradient(180deg, rgba(255,255,255,.05), rgba(255,255,255,.02));</span></p>
+<p class="p1"><span class="s1">    }</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1">    .hero-premium:before{</span></p>
+<p class="p1"><span class="s1">      content:"";</span></p>
+<p class="p1"><span class="s1">      position:absolute;</span></p>
+<p class="p1"><span class="s1">      inset:-1px;</span></p>
+<p class="p1"><span class="s1">      background:</span></p>
+<p class="p1"><span class="s1">        radial-gradient(420px 180px at 25% 30%, rgba(255,255,255,.06), transparent 60%),</span></p>
+<p class="p1"><span class="s1">        radial-gradient(520px 220px at 70% 80%, rgba(255,255,255,.05), transparent 65%);</span></p>
+<p class="p1"><span class="s1">      pointer-events:none;</span></p>
+<p class="p1"><span class="s1">    }</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1">    .hero-left{</span></p>
+<p class="p1"><span class="s1">      position: relative;</span></p>
+<p class="p1"><span class="s1">      padding: 22px 20px;</span></p>
+<p class="p1"><span class="s1">      display:flex;</span></p>
+<p class="p1"><span class="s1">      flex-direction:column;</span></p>
+<p class="p1"><span class="s1">      justify-content:center;</span></p>
+<p class="p1"><span class="s1">      gap: 10px;</span></p>
+<p class="p1"><span class="s1">      min-width: 0;</span></p>
+<p class="p1"><span class="s1">    }</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1">    .hero-right{</span></p>
+<p class="p1"><span class="s1">      position: relative;</span></p>
+<p class="p1"><span class="s1">      border-left: 1px solid var(--line);</span></p>
+<p class="p1"><span class="s1">      background:</span></p>
+<p class="p1"><span class="s1">        linear-gradient(160deg, rgba(124,92,255,.20), rgba(46,230,166,.14));</span></p>
+<p class="p1"><span class="s1">      display:flex;</span></p>
+<p class="p1"><span class="s1">      align-items:center;</span></p>
+<p class="p1"><span class="s1">      justify-content:center;</span></p>
+<p class="p1"><span class="s1">      padding: 18px;</span></p>
+<p class="p1"><span class="s1">    }</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1">    .hero-right-inner{</span></p>
+<p class="p1"><span class="s1">      width: 100%;</span></p>
+<p class="p1"><span class="s1">      max-width: 230px;</span></p>
+<p class="p1"><span class="s1">      display:flex;</span></p>
+<p class="p1"><span class="s1">      flex-direction:column;</span></p>
+<p class="p1"><span class="s1">      gap: 10px;</span></p>
+<p class="p1"><span class="s1">    }</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1">    .hero-mini{</span></p>
+<p class="p1"><span class="s1">      border-radius: 16px;</span></p>
+<p class="p1"><span class="s1">      border: 1px solid rgba(255,255,255,.10);</span></p>
+<p class="p1"><span class="s1">      background: rgba(11,16,32,.30);</span></p>
+<p class="p1"><span class="s1">      padding: 12px;</span></p>
+<p class="p1"><span class="s1">      box-shadow: 0 18px 44px rgba(0,0,0,.25);</span></p>
+<p class="p1"><span class="s1">    }</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1">    .mini-title{</span></p>
+<p class="p1"><span class="s1">      font-size: 12px;</span></p>
+<p class="p1"><span class="s1">      color: var(--muted);</span></p>
+<p class="p1"><span class="s1">      letter-spacing: .02em;</span></p>
+<p class="p1"><span class="s1">      text-transform: uppercase;</span></p>
+<p class="p1"><span class="s1">      margin: 0 0 8px;</span></p>
+<p class="p1"><span class="s1">    }</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1">    .mini-list{</span></p>
+<p class="p1"><span class="s1">      list-style:none;</span></p>
+<p class="p1"><span class="s1">      padding:0;</span></p>
+<p class="p1"><span class="s1">      margin:0;</span></p>
+<p class="p1"><span class="s1">      font-size: 13px;</span></p>
+<p class="p1"><span class="s1">      color: var(--text);</span></p>
+<p class="p1"><span class="s1">    }</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1">    .mini-list li{margin: 10px 0; display:flex; gap:10px; align-items:flex-start;}</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1">    .dot{</span></p>
+<p class="p1"><span class="s1">      width: 8px;</span></p>
+<p class="p1"><span class="s1">      height: 8px;</span></p>
+<p class="p1"><span class="s1">      border-radius: 999px;</span></p>
+<p class="p1"><span class="s1">      margin-top: 6px;</span></p>
+<p class="p1"><span class="s1">      background: rgba(46,230,166,.95);</span></p>
+<p class="p1"><span class="s1">      box-shadow: 0 0 0 4px rgba(46,230,166,.14);</span></p>
+<p class="p1"><span class="s1">      flex: 0 0 8px;</span></p>
+<p class="p1"><span class="s1">    }</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1">    .hero-actions{</span></p>
+<p class="p1"><span class="s1">      display:flex;</span></p>
+<p class="p1"><span class="s1">      gap:10px;</span></p>
+<p class="p1"><span class="s1">      align-items:center;</span></p>
+<p class="p1"><span class="s1">      flex-wrap:wrap;</span></p>
+<p class="p1"><span class="s1">      margin-top: 4px;</span></p>
+<p class="p1"><span class="s1">    }</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1">    .hero-actions .btn{padding: 12px 16px;}</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1">    .subtle-tag{</span></p>
+<p class="p1"><span class="s1">      font-size: 12px;</span></p>
+<p class="p1"><span class="s1">      color: var(--muted);</span></p>
+<p class="p1"><span class="s1">      border: 1px solid var(--line);</span></p>
+<p class="p1"><span class="s1">      padding: 8px 10px;</span></p>
+<p class="p1"><span class="s1">      border-radius: 999px;</span></p>
+<p class="p1"><span class="s1">      background: rgba(255,255,255,.03);</span></p>
+<p class="p1"><span class="s1">      white-space:nowrap;</span></p>
+<p class="p1"><span class="s1">    }</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1">    .scrollhint{</span></p>
+<p class="p1"><span class="s1">      margin-top: 4px;</span></p>
+<p class="p1"><span class="s1">      font-size: 12px;</span></p>
+<p class="p1"><span class="s1">      color: var(--muted);</span></p>
+<p class="p1"><span class="s1">    }</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1">    @media (max-width: 420px){</span></p>
+<p class="p1"><span class="s1">      .hero-premium{grid-template-columns: 1fr;}</span></p>
+<p class="p1"><span class="s1">      .hero-right{display:none;}</span></p>
+<p class="p1"><span class="s1">      .hero-left{padding: 22px 18px;}</span></p>
+<p class="p1"><span class="s1">    }</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1">    .kicker{</span></p>
+<p class="p1"><span class="s1">      display:inline-flex;</span></p>
+<p class="p1"><span class="s1">      align-items:center;</span></p>
+<p class="p1"><span class="s1">      gap:8px;</span></p>
+<p class="p1"><span class="s1">      font-size:12px;</span></p>
+<p class="p1"><span class="s1">      color: var(--muted);</span></p>
+<p class="p1"><span class="s1">      border: 1px solid var(--line);</span></p>
+<p class="p1"><span class="s1">      background: rgba(255,255,255,.03);</span></p>
+<p class="p1"><span class="s1">      padding: 6px 10px;</span></p>
+<p class="p1"><span class="s1">      border-radius: 999px;</span></p>
+<p class="p1"><span class="s1">      width: fit-content;</span></p>
+<p class="p1"><span class="s1">    }</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1">    h1{</span></p>
+<p class="p1"><span class="s1">      margin: 12px 0 8px;</span></p>
+<p class="p1"><span class="s1">      font-size: 28px;</span></p>
+<p class="p1"><span class="s1">      line-height:1.15;</span></p>
+<p class="p1"><span class="s1">      letter-spacing: -0.02em;</span></p>
+<p class="p1"><span class="s1">    }</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1">    .sub{</span></p>
+<p class="p1"><span class="s1">      margin:0 0 12px;</span></p>
+<p class="p1"><span class="s1">      color: var(--muted);</span></p>
+<p class="p1"><span class="s1">      font-size: 14px;</span></p>
+<p class="p1"><span class="s1">    }</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1">    .stack{</span></p>
+<p class="p1"><span class="s1">      display:flex;</span></p>
+<p class="p1"><span class="s1">      flex-wrap:wrap;</span></p>
+<p class="p1"><span class="s1">      gap:8px;</span></p>
+<p class="p1"><span class="s1">      margin-top: 12px;</span></p>
+<p class="p1"><span class="s1">    }</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1">    .pill{</span></p>
+<p class="p1"><span class="s1">      font-size:12px;</span></p>
+<p class="p1"><span class="s1">      padding:8px 10px;</span></p>
+<p class="p1"><span class="s1">      border-radius:999px;</span></p>
+<p class="p1"><span class="s1">      border: 1px solid var(--line);</span></p>
+<p class="p1"><span class="s1">      background: rgba(255,255,255,.03);</span></p>
+<p class="p1"><span class="s1">      color: var(--text);</span></p>
+<p class="p1"><span class="s1">    }</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1">    .pill.free{border-color: rgba(46,230,166,.35);}</span></p>
+<p class="p1"><span class="s1">    .pill.limit{border-color: rgba(255,92,122,.35);}</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1">    .lead{</span></p>
+<p class="p1"><span class="s1">      margin: 12px 0 0;</span></p>
+<p class="p1"><span class="s1">      font-size: 15px;</span></p>
+<p class="p1"><span class="s1">      color: var(--text);</span></p>
+<p class="p1"><span class="s1">    }</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1">    .divider{</span></p>
+<p class="p1"><span class="s1">      height:1px;</span></p>
+<p class="p1"><span class="s1">      background: var(--line);</span></p>
+<p class="p1"><span class="s1">      margin: 14px 0;</span></p>
+<p class="p1"><span class="s1">    }</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1">    .h2{</span></p>
+<p class="p1"><span class="s1">      font-size:16px;</span></p>
+<p class="p1"><span class="s1">      margin:0 0 10px;</span></p>
+<p class="p1"><span class="s1">      letter-spacing:-0.01em;</span></p>
+<p class="p1"><span class="s1">    }</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1">    .p{</span></p>
+<p class="p1"><span class="s1">      margin: 0;</span></p>
+<p class="p1"><span class="s1">      color: var(--text);</span></p>
+<p class="p1"><span class="s1">      font-size: 14px;</span></p>
+<p class="p1"><span class="s1">    }</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1">    .p.muted{color:var(--muted);}</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1">    /* Premium section styling */</span></p>
+<p class="p1"><span class="s1">    .section-head{</span></p>
+<p class="p1"><span class="s1">      display:flex;</span></p>
+<p class="p1"><span class="s1">      flex-direction:column;</span></p>
+<p class="p1"><span class="s1">      gap: 8px;</span></p>
+<p class="p1"><span class="s1">      margin-bottom: 10px;</span></p>
+<p class="p1"><span class="s1">    }</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1">    .eyebrow{</span></p>
+<p class="p1"><span class="s1">      width: fit-content;</span></p>
+<p class="p1"><span class="s1">      font-size: 12px;</span></p>
+<p class="p1"><span class="s1">      color: var(--muted);</span></p>
+<p class="p1"><span class="s1">      border: 1px solid var(--line);</span></p>
+<p class="p1"><span class="s1">      background: rgba(255,255,255,.03);</span></p>
+<p class="p1"><span class="s1">      padding: 6px 10px;</span></p>
+<p class="p1"><span class="s1">      border-radius: 999px;</span></p>
+<p class="p1"><span class="s1">    }</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1">    .section-title{</span></p>
+<p class="p1"><span class="s1">      margin: 0;</span></p>
+<p class="p1"><span class="s1">      font-size: 16px;</span></p>
+<p class="p1"><span class="s1">      letter-spacing: -0.01em;</span></p>
+<p class="p1"><span class="s1">    }</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1">    .section-sub{</span></p>
+<p class="p1"><span class="s1">      margin: 0;</span></p>
+<p class="p1"><span class="s1">      font-size: 14px;</span></p>
+<p class="p1"><span class="s1">      color: var(--muted);</span></p>
+<p class="p1"><span class="s1">    }</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1">    .feature-grid{</span></p>
+<p class="p1"><span class="s1">      display:grid;</span></p>
+<p class="p1"><span class="s1">      grid-template-columns: 1fr;</span></p>
+<p class="p1"><span class="s1">      gap: 10px;</span></p>
+<p class="p1"><span class="s1">      margin-top: 12px;</span></p>
+<p class="p1"><span class="s1">    }</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1">    .feature{</span></p>
+<p class="p1"><span class="s1">      border-radius: 16px;</span></p>
+<p class="p1"><span class="s1">      border: 1px solid rgba(255,255,255,.10);</span></p>
+<p class="p1"><span class="s1">      background: rgba(11,16,32,.22);</span></p>
+<p class="p1"><span class="s1">      padding: 12px;</span></p>
+<p class="p1"><span class="s1">      display:flex;</span></p>
+<p class="p1"><span class="s1">      gap: 10px;</span></p>
+<p class="p1"><span class="s1">      align-items:flex-start;</span></p>
+<p class="p1"><span class="s1">    }</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1">    .feature .ficon{</span></p>
+<p class="p1"><span class="s1">      width: 36px;</span></p>
+<p class="p1"><span class="s1">      height: 36px;</span></p>
+<p class="p1"><span class="s1">      border-radius: 14px;</span></p>
+<p class="p1"><span class="s1">      border: 1px solid rgba(255,255,255,.10);</span></p>
+<p class="p1"><span class="s1">      background:</span></p>
+<p class="p1"><span class="s1">        radial-gradient(18px 18px at 30% 30%, rgba(255,255,255,.12), transparent 60%),</span></p>
+<p class="p1"><span class="s1">        rgba(255,255,255,.05);</span></p>
+<p class="p1"><span class="s1">      display:flex;</span></p>
+<p class="p1"><span class="s1">      align-items:center;</span></p>
+<p class="p1"><span class="s1">      justify-content:center;</span></p>
+<p class="p1"><span class="s1">      font-weight: 900;</span></p>
+<p class="p1"><span class="s1">      color: var(--text);</span></p>
+<p class="p1"><span class="s1">      flex: 0 0 36px;</span></p>
+<p class="p1"><span class="s1">      box-shadow: 0 10px 24px rgba(0,0,0,.18);</span></p>
+<p class="p1"><span class="s1">    }</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1">    .feature .ftext{min-width:0;}</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1">    .feature .ftitle{</span></p>
+<p class="p1"><span class="s1">      margin: 0;</span></p>
+<p class="p1"><span class="s1">      font-size: 14px;</span></p>
+<p class="p1"><span class="s1">      font-weight: 800;</span></p>
+<p class="p1"><span class="s1">      letter-spacing: -0.01em;</span></p>
+<p class="p1"><span class="s1">    }</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1">    .feature .fdesc{</span></p>
+<p class="p1"><span class="s1">      margin: 6px 0 0;</span></p>
+<p class="p1"><span class="s1">      font-size: 13px;</span></p>
+<p class="p1"><span class="s1">      color: var(--muted);</span></p>
+<p class="p1"><span class="s1">      line-height: 1.35;</span></p>
+<p class="p1"><span class="s1">    }</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1">    .soft-bar{</span></p>
+<p class="p1"><span class="s1">      margin-top: 12px;</span></p>
+<p class="p1"><span class="s1">      border-radius: 16px;</span></p>
+<p class="p1"><span class="s1">      border: 1px solid rgba(46,230,166,.20);</span></p>
+<p class="p1"><span class="s1">      background: rgba(46,230,166,.08);</span></p>
+<p class="p1"><span class="s1">      padding: 12px;</span></p>
+<p class="p1"><span class="s1">      display:flex;</span></p>
+<p class="p1"><span class="s1">      gap: 10px;</span></p>
+<p class="p1"><span class="s1">      align-items:flex-start;</span></p>
+<p class="p1"><span class="s1">    }</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1">    .soft-bar .spark{</span></p>
+<p class="p1"><span class="s1">      width: 34px;</span></p>
+<p class="p1"><span class="s1">      height: 34px;</span></p>
+<p class="p1"><span class="s1">      border-radius: 14px;</span></p>
+<p class="p1"><span class="s1">      background: rgba(46,230,166,.14);</span></p>
+<p class="p1"><span class="s1">      border: 1px solid rgba(46,230,166,.22);</span></p>
+<p class="p1"><span class="s1">      display:flex;</span></p>
+<p class="p1"><span class="s1">      align-items:center;</span></p>
+<p class="p1"><span class="s1">      justify-content:center;</span></p>
+<p class="p1"><span class="s1">      font-weight: 900;</span></p>
+<p class="p1"><span class="s1">      flex: 0 0 34px;</span></p>
+<p class="p1"><span class="s1">    }</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1">    .soft-bar p{margin:0; font-size: 13px; color: var(--text);}</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1">    @media (min-width: 768px){</span></p>
+<p class="p1"><span class="s1">      .feature-grid{grid-template-columns: 1fr 1fr;}</span></p>
+<p class="p1"><span class="s1">    }</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1">    ul{</span></p>
+<p class="p1"><span class="s1">      margin: 10px 0 0;</span></p>
+<p class="p1"><span class="s1">      padding-left: 18px;</span></p>
+<p class="p1"><span class="s1">      color: var(--text);</span></p>
+<p class="p1"><span class="s1">      font-size: 14px;</span></p>
+<p class="p1"><span class="s1">    }</span></p>
+<p class="p1"><span class="s1">    li{margin: 8px 0;}</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1">    .checklist{</span></p>
+<p class="p1"><span class="s1">      list-style: none;</span></p>
+<p class="p1"><span class="s1">      padding-left: 0;</span></p>
+<p class="p1"><span class="s1">      margin: 10px 0 0;</span></p>
+<p class="p1"><span class="s1">    }</span></p>
+<p class="p1"><span class="s1">    .checklist li{</span></p>
+<p class="p1"><span class="s1">      display:flex;</span></p>
+<p class="p1"><span class="s1">      gap:10px;</span></p>
+<p class="p1"><span class="s1">      margin: 10px 0;</span></p>
+<p class="p1"><span class="s1">      align-items:flex-start;</span></p>
+<p class="p1"><span class="s1">    }</span></p>
+<p class="p1"><span class="s1">    .icon{</span></p>
+<p class="p1"><span class="s1">      flex: 0 0 20px;</span></p>
+<p class="p1"><span class="s1">      width: 20px;</span></p>
+<p class="p1"><span class="s1">      height: 20px;</span></p>
+<p class="p1"><span class="s1">      border-radius: 6px;</span></p>
+<p class="p1"><span class="s1">      display:inline-flex;</span></p>
+<p class="p1"><span class="s1">      align-items:center;</span></p>
+<p class="p1"><span class="s1">      justify-content:center;</span></p>
+<p class="p1"><span class="s1">      font-size: 12px;</span></p>
+<p class="p1"><span class="s1">      background: rgba(255,255,255,.06);</span></p>
+<p class="p1"><span class="s1">      border: 1px solid var(--line);</span></p>
+<p class="p1"><span class="s1">      color: var(--text);</span></p>
+<p class="p1"><span class="s1">      margin-top: 1px;</span></p>
+<p class="p1"><span class="s1">    }</span></p>
+<p class="p1"><span class="s1">    .icon.ok{border-color: rgba(46,230,166,.35);}</span></p>
+<p class="p1"><span class="s1">    .icon.no{border-color: rgba(255,92,122,.35);}</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1">    .note{</span></p>
+<p class="p1"><span class="s1">      border-left: 3px solid rgba(124,92,255,.8);</span></p>
+<p class="p1"><span class="s1">      padding: 10px 12px;</span></p>
+<p class="p1"><span class="s1">      background: rgba(124,92,255,.10);</span></p>
+<p class="p1"><span class="s1">      border-radius: 12px;</span></p>
+<p class="p1"><span class="s1">      margin-top: 12px;</span></p>
+<p class="p1"><span class="s1">      color: var(--text);</span></p>
+<p class="p1"><span class="s1">      font-size: 13px;</span></p>
+<p class="p1"><span class="s1">    }</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1">    /* CTA block */</span></p>
+<p class="p1"><span class="s1">    .cta{</span></p>
+<p class="p1"><span class="s1">      padding: 16px;</span></p>
+<p class="p1"><span class="s1">      background:</span></p>
+<p class="p1"><span class="s1">        radial-gradient(500px 260px at 30% 20%, rgba(124,92,255,.45), transparent 60%),</span></p>
+<p class="p1"><span class="s1">        radial-gradient(500px 260px at 80% 70%, rgba(46,230,166,.20), transparent 55%),</span></p>
+<p class="p1"><span class="s1">        rgba(15,23,51,.75);</span></p>
+<p class="p1"><span class="s1">    }</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1">    .cta .row{</span></p>
+<p class="p1"><span class="s1">      display:flex;</span></p>
+<p class="p1"><span class="s1">      flex-direction:column;</span></p>
+<p class="p1"><span class="s1">      gap:10px;</span></p>
+<p class="p1"><span class="s1">      margin-top: 12px;</span></p>
+<p class="p1"><span class="s1">    }</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1">    /* Bottom fixed CTA */</span></p>
+<p class="p1"><span class="s1">    .bottombar{</span></p>
+<p class="p1"><span class="s1">      position: fixed;</span></p>
+<p class="p1"><span class="s1">      left: 0;</span></p>
+<p class="p1"><span class="s1">      right: 0;</span></p>
+<p class="p1"><span class="s1">      bottom: 0;</span></p>
+<p class="p1"><span class="s1">      z-index: 60;</span></p>
+<p class="p1"><span class="s1">      padding: 10px 12px;</span></p>
+<p class="p1"><span class="s1">      background: rgba(11,16,32,.82);</span></p>
+<p class="p1"><span class="s1">      border-top: 1px solid var(--line);</span></p>
+<p class="p1"><span class="s1">      backdrop-filter: blur(10px);</span></p>
+<p class="p1"><span class="s1">    }</span></p>
+<p class="p1"><span class="s1">    .bottombar-inner{</span></p>
+<p class="p1"><span class="s1">      max-width: var(--max);</span></p>
+<p class="p1"><span class="s1">      margin: 0 auto;</span></p>
+<p class="p1"><span class="s1">      display:flex;</span></p>
+<p class="p1"><span class="s1">      gap: 10px;</span></p>
+<p class="p1"><span class="s1">      align-items:center;</span></p>
+<p class="p1"><span class="s1">      justify-content:space-between;</span></p>
+<p class="p1"><span class="s1">    }</span></p>
+<p class="p1"><span class="s1">    .bottombar small{color:var(--muted);}</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1">    /* Simple form wireframe */</span></p>
+<p class="p1"><span class="s1">    form{margin-top: 12px;}</span></p>
+<p class="p1"><span class="s1">    .field{display:flex; flex-direction:column; gap:6px; margin-top: 10px;}</span></p>
+<p class="p1"><span class="s1">    label{font-size:12px; color: var(--muted);}</span></p>
+<p class="p1"><span class="s1">    input, select{</span></p>
+<p class="p1"><span class="s1">      width:100%;</span></p>
+<p class="p1"><span class="s1">      padding: 12px 12px;</span></p>
+<p class="p1"><span class="s1">      border-radius: 12px;</span></p>
+<p class="p1"><span class="s1">      background: rgba(255,255,255,.05);</span></p>
+<p class="p1"><span class="s1">      border: 1px solid var(--line);</span></p>
+<p class="p1"><span class="s1">      color: var(--text);</span></p>
+<p class="p1"><span class="s1">      outline: none;</span></p>
+<p class="p1"><span class="s1">    }</span></p>
+<p class="p1"><span class="s1">    input::placeholder{color: rgba(170,178,213,.75);}</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1">    .fineprint{</span></p>
+<p class="p1"><span class="s1">      font-size: 12px;</span></p>
+<p class="p1"><span class="s1">      color: var(--muted);</span></p>
+<p class="p1"><span class="s1">      margin-top: 10px;</span></p>
+<p class="p1"><span class="s1">    }</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1">    footer{</span></p>
+<p class="p1"><span class="s1">      margin-top: 18px;</span></p>
+<p class="p1"><span class="s1">      padding: 14px 2px 0;</span></p>
+<p class="p1"><span class="s1">      color: var(--muted);</span></p>
+<p class="p1"><span class="s1">      font-size: 12px;</span></p>
+<p class="p1"><span class="s1">      text-align:center;</span></p>
+<p class="p1"><span class="s1">    }</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1">    @media (min-width: 768px){</span></p>
+<p class="p1"><span class="s1">      :root{--max: 720px;}</span></p>
+<p class="p1"><span class="s1">      h1{font-size: 34px;}</span></p>
+<p class="p1"><span class="s1">      .wrap{padding-bottom: 90px;}</span></p>
+<p class="p1"><span class="s1">      .cta .row{flex-direction:row;}</span></p>
+<p class="p1"><span class="s1">      .btn{padding: 12px 18px;}</span></p>
+<p class="p1"><span class="s1">    }</span></p>
+<p class="p1"><span class="s1">  &lt;/style&gt;</span></p>
+<p class="p1"><span class="s1">&lt;/head&gt;</span></p>
+<p class="p1"><span class="s1">&lt;body&gt;</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1">  &lt;!-- Sticky top bar --&gt;</span></p>
+<p class="p1"><span class="s1">  &lt;div class="topbar"&gt;</span></p>
+<p class="p1"><span class="s1">    &lt;div class="topbar-inner"&gt;</span></p>
+<p class="p1"><span class="s1">      &lt;div class="badge"&gt;Free • 1 Hour • In-Person&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1">      &lt;a class="btn" href="#reserve"&gt;Reserve Seat&lt;/a&gt;</span></p>
+<p class="p1"><span class="s1">    &lt;/div&gt;</span></p>
+<p class="p1"><span class="s1">  &lt;/div&gt;</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1">  &lt;main class="wrap"&gt;</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1">    &lt;!-- HERO (Premium Landscape) --&gt;</span></p>
+<p class="p1"><span class="s1">    &lt;section&gt;</span></p>
+<p class="p1"><span class="s1">      &lt;div class="card hero"&gt;</span></p>
+<p class="p1"><span class="s1">        &lt;div class="hero-premium"&gt;</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1">          &lt;!-- Left: Copy --&gt;</span></p>
+<p class="p1"><span class="s1">          &lt;div class="hero-left"&gt;</span></p>
+<p class="p1"><span class="s1">            &lt;div class="kicker"&gt;Not sure if it’s for you, but…&lt;/div&gt;</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1">            &lt;h1 style="margin: 4px 0 0;"&gt;A Must-Have AirBNB Starter Kit&lt;/h1&gt;</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1">            &lt;p class="sub" style="margin: 0;"&gt;Free 1-hour in-person workshop for Airbnb &amp;amp; staycation hosts who want clarity, not chaos.&lt;/p&gt;</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1">            &lt;!-- Date / Time / Venue Strip --&gt;</span></p>
+<p class="p1"><span class="s1">            &lt;div style="margin-top:10px; display:flex; flex-wrap:wrap; gap:8px;"&gt;</span></p>
+<p class="p1"><span class="s1">              &lt;div class="pill"&gt;📅 Feb 7, 2026 (Saturday)&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1">              &lt;div class="pill"&gt;⏰ 9:00–10:00 AM&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1">              &lt;div class="pill"&gt;📍 Yani Garden Cafe, Amadeo, Cavite&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1">            &lt;/div&gt;</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1">            &lt;!-- Map + Parking --&gt;</span></p>
+<p class="p1"><span class="s1">            &lt;div style="margin-top:12px; border-radius:14px; overflow:hidden; border:1px solid var(--line); background: rgba(11,16,32,.35);"&gt;</span></p>
+<p class="p1"><span class="s1">              &lt;iframe</span></p>
+<p class="p1"><span class="s1">                title="Yani Garden Cafe Map"</span></p>
+<p class="p1"><span class="s1">                src="https://www.google.com/maps?q=Yani%20Garden%20Cafe%20Amadeo%20Cavite&amp;output=embed"</span></p>
+<p class="p1"><span class="s1">                width="100%"</span></p>
+<p class="p1"><span class="s1">                height="160"</span></p>
+<p class="p1"><span class="s1">                style="border:0;"</span></p>
+<p class="p1"><span class="s1">                loading="lazy"</span></p>
+<p class="p1"><span class="s1">                referrerpolicy="no-referrer-when-downgrade"&gt;&lt;/iframe&gt;</span></p>
+<p class="p1"><span class="s1">              &lt;div style="padding:10px; font-size:12px; color: var(--muted);"&gt;</span></p>
+<p class="p1"><span class="s1">                🚗 &lt;strong&gt;Parking:&lt;/strong&gt; On-site parking available at Yani Garden Cafe. Arrive 10–15 minutes early for easy parking and seating.</span></p>
+<p class="p1"><span class="s1">              &lt;/div&gt;</span></p>
+<p class="p1"><span class="s1">            &lt;/div&gt;</span></p>
+<p class="p1"><span class="s1">              &lt;div class="pill"&gt;⏰ 9:00–10:00 AM&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1">              &lt;div class="pill"&gt;📍 Yani Garden Cafe, Amadeo&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1">            &lt;/div&gt;</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1">            &lt;p class="lead" style="margin-top: 10px;"&gt;If hosting sometimes feels stressful or risky, this might help more than you expect.&lt;/p&gt;</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1">            &lt;div class="hero-actions"&gt;</span></p>
+<p class="p1"><span class="s1">              &lt;a class="btn" href="#reserve"&gt;Reserve Free Seat&lt;/a&gt;</span></p>
+<p class="p1"><span class="s1">              &lt;span class="subtle-tag"&gt;₱0 • Limited seats&lt;/span&gt;</span></p>
+<p class="p1"><span class="s1">            &lt;/div&gt;</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1">            &lt;div class="scrollhint"&gt;👇 Scroll slowly. This is short for a reason.&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1">          &lt;/div&gt;</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1">          &lt;!-- Right: Visual Panel --&gt;</span></p>
+<p class="p1"><span class="s1">          &lt;div class="hero-right" aria-hidden="true"&gt;</span></p>
+<p class="p1"><span class="s1">            &lt;div class="hero-right-inner"&gt;</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1">              &lt;div class="hero-mini"&gt;</span></p>
+<p class="p1"><span class="s1">                &lt;p class="mini-title"&gt;You’ll learn&lt;/p&gt;</span></p>
+<p class="p1"><span class="s1">                &lt;ul class="mini-list"&gt;</span></p>
+<p class="p1"><span class="s1">                  &lt;li&gt;&lt;span class="dot"&gt;&lt;/span&gt;&lt;span&gt;How to set rules guests respect.&lt;/span&gt;&lt;/li&gt;</span></p>
+<p class="p1"><span class="s1">                  &lt;li&gt;&lt;span class="dot"&gt;&lt;/span&gt;&lt;span&gt;How to protect your listing without drama.&lt;/span&gt;&lt;/li&gt;</span></p>
+<p class="p1"><span class="s1">                  &lt;li&gt;&lt;span class="dot"&gt;&lt;/span&gt;&lt;span&gt;How confident hosts think before issues happen.&lt;/span&gt;&lt;/li&gt;</span></p>
+<p class="p1"><span class="s1">                &lt;/ul&gt;</span></p>
+<p class="p1"><span class="s1">              &lt;/div&gt;</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1">              &lt;div class="hero-mini" style="display:flex; align-items:center; justify-content:space-between; gap:12px;"&gt;</span></p>
+<p class="p1"><span class="s1">                &lt;div&gt;</span></p>
+<p class="p1"><span class="s1">                  &lt;p class="mini-title" style="margin-bottom:6px;"&gt;Outcome&lt;/p&gt;</span></p>
+<p class="p1"><span class="s1">                  &lt;div style="font-size:13px; color: var(--text); font-weight:700;"&gt;Calm, prepared hosting.&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1">                  &lt;div style="font-size:12px; color: var(--muted); margin-top:4px;"&gt;Even if you’re new.&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1">                &lt;/div&gt;</span></p>
+<p class="p1"><span class="s1">                &lt;div style="width:46px; height:46px; border-radius:16px; background: rgba(46,230,166,.14); border:1px solid rgba(46,230,166,.24); display:flex; align-items:center; justify-content:center; font-weight:900; color: var(--text);"&gt;✓&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1">              &lt;/div&gt;</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1">            &lt;/div&gt;</span></p>
+<p class="p1"><span class="s1">          &lt;/div&gt;</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1">        &lt;/div&gt;</span></p>
+<p class="p1"><span class="s1">      &lt;/div&gt;</span></p>
+<p class="p1"><span class="s1">    &lt;/section&gt;</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1">    &lt;!-- SECTION: Confidence --&gt;</span></p>
+<p class="p1"><span class="s1">    &lt;section&gt;</span></p>
+<p class="p1"><span class="s1">      &lt;div class="card"&gt;</span></p>
+<p class="p1"><span class="s1">        &lt;div class="section-head"&gt;</span></p>
+<p class="p1"><span class="s1">          &lt;div class="eyebrow"&gt;What this is&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1">          &lt;p class="section-title"&gt;Host with confidence—before problems even happen&lt;/p&gt;</span></p>
+<p class="p1"><span class="s1">          &lt;p class="section-sub"&gt;Free, 1-hour, in-person workshop for Airbnb &amp; staycation hosts who want clarity, not chaos.&lt;/p&gt;</span></p>
+<p class="p1"><span class="s1">        &lt;/div&gt;</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1">        &lt;div class="feature-grid"&gt;</span></p>
+<p class="p1"><span class="s1">          &lt;div class="feature"&gt;</span></p>
+<p class="p1"><span class="s1">            &lt;div class="ficon"&gt;✓&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1">            &lt;div class="ftext"&gt;</span></p>
+<p class="p1"><span class="s1">              &lt;p class="ftitle"&gt;Real-world rules + protection&lt;/p&gt;</span></p>
+<p class="p1"><span class="s1">              &lt;p class="fdesc"&gt;We focus on the stuff that actually happens after the booking—rules, guest situations, and protecting your space.&lt;/p&gt;</span></p>
+<p class="p1"><span class="s1">            &lt;/div&gt;</span></p>
+<p class="p1"><span class="s1">          &lt;/div&gt;</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1">          &lt;div class="feature"&gt;</span></p>
+<p class="p1"><span class="s1">            &lt;div class="ficon"&gt;✓&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1">            &lt;div class="ftext"&gt;</span></p>
+<p class="p1"><span class="s1">              &lt;p class="ftitle"&gt;No hype, no pressure&lt;/p&gt;</span></p>
+<p class="p1"><span class="s1">              &lt;p class="fdesc"&gt;No “guru” vibe, no awkward selling, no fluff—just practical guidance you can use immediately.&lt;/p&gt;</span></p>
+<p class="p1"><span class="s1">            &lt;/div&gt;</span></p>
+<p class="p1"><span class="s1">          &lt;/div&gt;</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1">          &lt;div class="feature"&gt;</span></p>
+<p class="p1"><span class="s1">            &lt;div class="ficon"&gt;✓&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1">            &lt;div class="ftext"&gt;</span></p>
+<p class="p1"><span class="s1">              &lt;p class="ftitle"&gt;Small group experience&lt;/p&gt;</span></p>
+<p class="p1"><span class="s1">              &lt;p class="fdesc"&gt;We keep it tight so it stays personal, clear, and you can ask the questions you actually want to ask.&lt;/p&gt;</span></p>
+<p class="p1"><span class="s1">            &lt;/div&gt;</span></p>
+<p class="p1"><span class="s1">          &lt;/div&gt;</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1">          &lt;div class="feature"&gt;</span></p>
+<p class="p1"><span class="s1">            &lt;div class="ficon"&gt;✓&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1">            &lt;div class="ftext"&gt;</span></p>
+<p class="p1"><span class="s1">              &lt;p class="ftitle"&gt;Beginner-friendly&lt;/p&gt;</span></p>
+<p class="p1"><span class="s1">              &lt;p class="fdesc"&gt;Whether you’re already hosting or about to start, you’ll leave with a calmer, more confident way to run stays.&lt;/p&gt;</span></p>
+<p class="p1"><span class="s1">            &lt;/div&gt;</span></p>
+<p class="p1"><span class="s1">          &lt;/div&gt;</span></p>
+<p class="p1"><span class="s1">        &lt;/div&gt;</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1">        &lt;div class="soft-bar"&gt;</span></p>
+<p class="p1"><span class="s1">          &lt;div class="spark"&gt;✦&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1">          &lt;p&gt;Quick heads up: this isn’t about getting more bookings. This is about hosting like you’ve already faced the problems—kahit hindi pa.&lt;/p&gt;</span></p>
+<p class="p1"><span class="s1">        &lt;/div&gt;</span></p>
+<p class="p1"><span class="s1">      &lt;/div&gt;</span></p>
+<p class="p1"><span class="s1">    &lt;/section&gt;</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1">    &lt;!-- SECTION: Symptoms --&gt;</span></p>
+<p class="p1"><span class="s1">    &lt;section&gt;</span></p>
+<p class="p1"><span class="s1">      &lt;div class="card"&gt;</span></p>
+<p class="p1"><span class="s1">        &lt;div class="section-head"&gt;</span></p>
+<p class="p1"><span class="s1">          &lt;div class="eyebrow"&gt;Does this sound like you?&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1">          &lt;p class="section-title"&gt;If any of this feels familiar, you’re not alone&lt;/p&gt;</span></p>
+<p class="p1"><span class="s1">          &lt;p class="section-sub"&gt;These are the exact moments that make hosting feel heavier than it needs to be.&lt;/p&gt;</span></p>
+<p class="p1"><span class="s1">        &lt;/div&gt;</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1">        &lt;div class="feature-grid"&gt;</span></p>
+<p class="p1"><span class="s1">          &lt;div class="feature"&gt;</span></p>
+<p class="p1"><span class="s1">            &lt;div class="ficon"&gt;?&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1">            &lt;div class="ftext"&gt;</span></p>
+<p class="p1"><span class="s1">              &lt;p class="ftitle"&gt;You second-guess yourself&lt;/p&gt;</span></p>
+<p class="p1"><span class="s1">              &lt;p class="fdesc"&gt;You’ve hosted guests before, but there’s still that quiet “tama ba ‘to?” feeling in the back of your mind.&lt;/p&gt;</span></p>
+<p class="p1"><span class="s1">            &lt;/div&gt;</span></p>
+<p class="p1"><span class="s1">          &lt;/div&gt;</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1">          &lt;div class="feature"&gt;</span></p>
+<p class="p1"><span class="s1">            &lt;div class="ficon"&gt;!&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1">            &lt;div class="ftext"&gt;</span></p>
+<p class="p1"><span class="s1">              &lt;p class="ftitle"&gt;Rules feel awkward to enforce&lt;/p&gt;</span></p>
+<p class="p1"><span class="s1">              &lt;p class="fdesc"&gt;You don’t want to sound rude or strict, but you also don’t want guests crossing lines.&lt;/p&gt;</span></p>
+<p class="p1"><span class="s1">            &lt;/div&gt;</span></p>
+<p class="p1"><span class="s1">          &lt;/div&gt;</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1">          &lt;div class="feature"&gt;</span></p>
+<p class="p1"><span class="s1">            &lt;div class="ficon"&gt;⚠&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1">            &lt;div class="ftext"&gt;</span></p>
+<p class="p1"><span class="s1">              &lt;p class="ftitle"&gt;You worry about problems before they happen&lt;/p&gt;</span></p>
+<p class="p1"><span class="s1">              &lt;p class="fdesc"&gt;Damages, complaints, misunderstandings—minsan mas stressful pa yung anticipation than the stay itself.&lt;/p&gt;</span></p>
+<p class="p1"><span class="s1">            &lt;/div&gt;</span></p>
+<p class="p1"><span class="s1">          &lt;/div&gt;</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1">          &lt;div class="feature"&gt;</span></p>
+<p class="p1"><span class="s1">            &lt;div class="ficon"&gt;…&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1">            &lt;div class="ftext"&gt;</span></p>
+<p class="p1"><span class="s1">              &lt;p class="ftitle"&gt;You wish someone showed you the checklist&lt;/p&gt;</span></p>
+<p class="p1"><span class="s1">              &lt;p class="fdesc"&gt;Not theory, not tips—just a clear guide on what to prepare before something goes wrong.&lt;/p&gt;</span></p>
+<p class="p1"><span class="s1">            &lt;/div&gt;</span></p>
+<p class="p1"><span class="s1">          &lt;/div&gt;</span></p>
+<p class="p1"><span class="s1">        &lt;/div&gt;</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1">        &lt;div class="soft-bar"&gt;</span></p>
+<p class="p1"><span class="s1">          &lt;div class="spark"&gt;✦&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1">          &lt;p&gt;If you nodded at even one of these, this workshop was built for that exact stage you’re in.&lt;/p&gt;</span></p>
+<p class="p1"><span class="s1">        &lt;/div&gt;</span></p>
+<p class="p1"><span class="s1">      &lt;/div&gt;</span></p>
+<p class="p1"><span class="s1">    &lt;/section&gt;</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1">    &lt;!-- SECTION: Outcomes --&gt;</span></p>
+<p class="p1"><span class="s1">    &lt;section&gt;</span></p>
+<p class="p1"><span class="s1">      &lt;div class="card"&gt;</span></p>
+<p class="p1"><span class="s1">        &lt;div class="section-head"&gt;</span></p>
+<p class="p1"><span class="s1">          &lt;div class="eyebrow"&gt;What you’ll walk away with&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1">          &lt;p class="section-title"&gt;What you’ll get in 1 hour&lt;/p&gt;</span></p>
+<p class="p1"><span class="s1">          &lt;p class="section-sub"&gt;Not inspiration. Not motivation. Actual clarity you can use the same day.&lt;/p&gt;</span></p>
+<p class="p1"><span class="s1">        &lt;/div&gt;</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1">        &lt;div class="feature-grid"&gt;</span></p>
+<p class="p1"><span class="s1">          &lt;div class="feature"&gt;</span></p>
+<p class="p1"><span class="s1">            &lt;div class="ficon"&gt;✓&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1">            &lt;div class="ftext"&gt;</span></p>
+<p class="p1"><span class="s1">              &lt;p class="ftitle"&gt;Clear thinking around rules &amp; boundaries&lt;/p&gt;</span></p>
+<p class="p1"><span class="s1">              &lt;p class="fdesc"&gt;You’ll finally know what rules matter, how to explain them, and how to enforce them without sounding masungit.&lt;/p&gt;</span></p>
+<p class="p1"><span class="s1">            &lt;/div&gt;</span></p>
+<p class="p1"><span class="s1">          &lt;/div&gt;</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1">          &lt;div class="feature"&gt;</span></p>
+<p class="p1"><span class="s1">            &lt;div class="ficon"&gt;✓&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1">            &lt;div class="ftext"&gt;</span></p>
+<p class="p1"><span class="s1">              &lt;p class="ftitle"&gt;A calmer way to handle guest issues&lt;/p&gt;</span></p>
+<p class="p1"><span class="s1">              &lt;p class="fdesc"&gt;Instead of reacting emotionally, you’ll have a simple mental checklist for handling situations calmly.&lt;/p&gt;</span></p>
+<p class="p1"><span class="s1">            &lt;/div&gt;</span></p>
+<p class="p1"><span class="s1">          &lt;/div&gt;</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1">          &lt;div class="feature"&gt;</span></p>
+<p class="p1"><span class="s1">            &lt;div class="ficon"&gt;✓&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1">            &lt;div class="ftext"&gt;</span></p>
+<p class="p1"><span class="s1">              &lt;p class="ftitle"&gt;Confidence responding to real scenarios&lt;/p&gt;</span></p>
+<p class="p1"><span class="s1">              &lt;p class="fdesc"&gt;You’ll know what to say, when to say it, and how firm is firm enough—without overthinking every message.&lt;/p&gt;</span></p>
+<p class="p1"><span class="s1">            &lt;/div&gt;</span></p>
+<p class="p1"><span class="s1">          &lt;/div&gt;</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1">          &lt;div class="feature"&gt;</span></p>
+<p class="p1"><span class="s1">            &lt;div class="ficon"&gt;✓&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1">            &lt;div class="ftext"&gt;</span></p>
+<p class="p1"><span class="s1">              &lt;p class="ftitle"&gt;A one-page Airbnb Starter Kit&lt;/p&gt;</span></p>
+<p class="p1"><span class="s1">              &lt;p class="fdesc"&gt;You’ll start working on your own checklist during the session, not "someday after."&lt;/p&gt;</span></p>
+<p class="p1"><span class="s1">            &lt;/div&gt;</span></p>
+<p class="p1"><span class="s1">          &lt;/div&gt;</span></p>
+<p class="p1"><span class="s1">        &lt;/div&gt;</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1">        &lt;div class="soft-bar"&gt;</span></p>
+<p class="p1"><span class="s1">          &lt;div class="spark"&gt;✦&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1">          &lt;p&gt;You won’t leave with more tabs open. You’ll leave knowing exactly what to fix, what to keep, and what to stop worrying about.&lt;/p&gt;</span></p>
+<p class="p1"><span class="s1">        &lt;/div&gt;</span></p>
+<p class="p1"><span class="s1">      &lt;/div&gt;</span></p>
+<p class="p1"><span class="s1">    &lt;/section&gt;</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1">    &lt;!-- SECTION: Starter Kit --&gt;</span></p>
+<p class="p1"><span class="s1">    &lt;section&gt;</span></p>
+<p class="p1"><span class="s1">      &lt;div class="card"&gt;</span></p>
+<p class="p1"><span class="s1">        &lt;div class="section-head"&gt;</span></p>
+<p class="p1"><span class="s1">          &lt;div class="eyebrow"&gt;The main tool&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1">          &lt;p class="section-title"&gt;What is the Airbnb Starter Kit?&lt;/p&gt;</span></p>
+<p class="p1"><span class="s1">          &lt;p class="section-sub"&gt;A simple, one-page framework you can actually finish and use.&lt;/p&gt;</span></p>
+<p class="p1"><span class="s1">        &lt;/div&gt;</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1">        &lt;div class="feature-grid"&gt;</span></p>
+<p class="p1"><span class="s1">          &lt;div class="feature"&gt;</span></p>
+<p class="p1"><span class="s1">            &lt;div class="ficon"&gt;📄&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1">            &lt;div class="ftext"&gt;</span></p>
+<p class="p1"><span class="s1">              &lt;p class="ftitle"&gt;One page only&lt;/p&gt;</span></p>
+<p class="p1"><span class="s1">              &lt;p class="fdesc"&gt;No thick workbooks or complicated systems. Just one page that brings clarity to your entire hosting setup.&lt;/p&gt;</span></p>
+<p class="p1"><span class="s1">            &lt;/div&gt;</span></p>
+<p class="p1"><span class="s1">          &lt;/div&gt;</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1">          &lt;div class="feature"&gt;</span></p>
+<p class="p1"><span class="s1">            &lt;div class="ficon"&gt;🧠&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1">            &lt;div class="ftext"&gt;</span></p>
+<p class="p1"><span class="s1">              &lt;p class="ftitle"&gt;Built for real situations&lt;/p&gt;</span></p>
+<p class="p1"><span class="s1">              &lt;p class="fdesc"&gt;It’s designed around actual guest scenarios—rules, boundaries, protection, and responses that make sense.&lt;/p&gt;</span></p>
+<p class="p1"><span class="s1">            &lt;/div&gt;</span></p>
+<p class="p1"><span class="s1">          &lt;/div&gt;</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1">          &lt;div class="feature"&gt;</span></p>
+<p class="p1"><span class="s1">            &lt;div class="ficon"&gt;✍&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1">            &lt;div class="ftext"&gt;</span></p>
+<p class="p1"><span class="s1">              &lt;p class="ftitle"&gt;Custom to your listing&lt;/p&gt;</span></p>
+<p class="p1"><span class="s1">              &lt;p class="fdesc"&gt;You won’t copy-paste someone else’s rules. You’ll build something that fits your property and comfort level.&lt;/p&gt;</span></p>
+<p class="p1"><span class="s1">            &lt;/div&gt;</span></p>
+<p class="p1"><span class="s1">          &lt;/div&gt;</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1">          &lt;div class="feature"&gt;</span></p>
+<p class="p1"><span class="s1">            &lt;div class="ficon"&gt;⚡&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1">            &lt;div class="ftext"&gt;</span></p>
+<p class="p1"><span class="s1">              &lt;p class="ftitle"&gt;Immediately usable&lt;/p&gt;</span></p>
+<p class="p1"><span class="s1">              &lt;p class="fdesc"&gt;You’ll start filling it out during the workshop so you can apply it right away, not weeks later.&lt;/p&gt;</span></p>
+<p class="p1"><span class="s1">            &lt;/div&gt;</span></p>
+<p class="p1"><span class="s1">          &lt;/div&gt;</span></p>
+<p class="p1"><span class="s1">        &lt;/div&gt;</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1">        &lt;div class="soft-bar"&gt;</span></p>
+<p class="p1"><span class="s1">          &lt;div class="spark"&gt;✦&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1">          &lt;p&gt;This kit isn’t meant to impress anyone. It’s meant to make hosting feel lighter and more controlled.&lt;/p&gt;</span></p>
+<p class="p1"><span class="s1">        &lt;/div&gt;</span></p>
+<p class="p1"><span class="s1">      &lt;/div&gt;</span></p>
+<p class="p1"><span class="s1">    &lt;/section&gt;</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1">    &lt;!-- SECTION: Agenda --&gt;</span></p>
+<p class="p1"><span class="s1">    &lt;section&gt;</span></p>
+<p class="p1"><span class="s1">      &lt;div class="card"&gt;</span></p>
+<p class="p1"><span class="s1">        &lt;div class="section-head"&gt;</span></p>
+<p class="p1"><span class="s1">          &lt;div class="eyebrow"&gt;What we’ll cover&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1">          &lt;p class="section-title"&gt;What happens during the session&lt;/p&gt;</span></p>
+<p class="p1"><span class="s1">          &lt;p class="section-sub"&gt;Clear expectations so you know exactly what you’re walking into.&lt;/p&gt;</span></p>
+<p class="p1"><span class="s1">        &lt;/div&gt;</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1">        &lt;div class="feature-grid"&gt;</span></p>
+<p class="p1"><span class="s1">          &lt;div class="feature"&gt;</span></p>
+<p class="p1"><span class="s1">            &lt;div class="ficon"&gt;1&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1">            &lt;div class="ftext"&gt;</span></p>
+<p class="p1"><span class="s1">              &lt;p class="ftitle"&gt;The problems most hosts don’t expect&lt;/p&gt;</span></p>
+<p class="p1"><span class="s1">              &lt;p class="fdesc"&gt;We start with the real issues that usually catch hosts off guard—so you can recognize them early.&lt;/p&gt;</span></p>
+<p class="p1"><span class="s1">            &lt;/div&gt;</span></p>
+<p class="p1"><span class="s1">          &lt;/div&gt;</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1">          &lt;div class="feature"&gt;</span></p>
+<p class="p1"><span class="s1">            &lt;div class="ficon"&gt;2&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1">            &lt;div class="ftext"&gt;</span></p>
+<p class="p1"><span class="s1">              &lt;p class="ftitle"&gt;How confident hosts think ahead&lt;/p&gt;</span></p>
+<p class="p1"><span class="s1">              &lt;p class="fdesc"&gt;You’ll learn the mindset and preparation habits that reduce stress before it shows up.&lt;/p&gt;</span></p>
+<p class="p1"><span class="s1">            &lt;/div&gt;</span></p>
+<p class="p1"><span class="s1">          &lt;/div&gt;</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1">          &lt;div class="feature"&gt;</span></p>
+<p class="p1"><span class="s1">            &lt;div class="ficon"&gt;3&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1">            &lt;div class="ftext"&gt;</span></p>
+<p class="p1"><span class="s1">              &lt;p class="ftitle"&gt;Rules without sounding strict&lt;/p&gt;</span></p>
+<p class="p1"><span class="s1">              &lt;p class="fdesc"&gt;We’ll break down how to communicate boundaries clearly without killing the guest experience.&lt;/p&gt;</span></p>
+<p class="p1"><span class="s1">            &lt;/div&gt;</span></p>
+<p class="p1"><span class="s1">          &lt;/div&gt;</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1">          &lt;div class="feature"&gt;</span></p>
+<p class="p1"><span class="s1">            &lt;div class="ficon"&gt;4&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1">            &lt;div class="ftext"&gt;</span></p>
+<p class="p1"><span class="s1">              &lt;p class="ftitle"&gt;Building your own checklist&lt;/p&gt;</span></p>
+<p class="p1"><span class="s1">              &lt;p class="fdesc"&gt;You’ll start completing your Airbnb Starter Kit during the session, step by step.&lt;/p&gt;</span></p>
+<p class="p1"><span class="s1">            &lt;/div&gt;</span></p>
+<p class="p1"><span class="s1">          &lt;/div&gt;</span></p>
+<p class="p1"><span class="s1">        &lt;/div&gt;</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1">        &lt;div class="soft-bar"&gt;</span></p>
+<p class="p1"><span class="s1">          &lt;div class="spark"&gt;✦&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1">          &lt;p&gt;Simple flow, no overwhelm. Each part builds on the last so everything clicks by the end.&lt;/p&gt;</span></p>
+<p class="p1"><span class="s1">        &lt;/div&gt;</span></p>
+<p class="p1"><span class="s1">      &lt;/div&gt;</span></p>
+<p class="p1"><span class="s1">    &lt;/section&gt;</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1">    &lt;!-- SECTION: For / Not For --&gt;</span></p>
+<p class="p1"><span class="s1">    &lt;section&gt;</span></p>
+<p class="p1"><span class="s1">      &lt;div class="card"&gt;</span></p>
+<p class="p1"><span class="s1">        &lt;div class="section-head"&gt;</span></p>
+<p class="p1"><span class="s1">          &lt;div class="eyebrow"&gt;Quick filter&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1">          &lt;p class="section-title"&gt;Is this for you?&lt;/p&gt;</span></p>
+<p class="p1"><span class="s1">          &lt;p class="section-sub"&gt;This helps the right people say yes—and the wrong people say no.&lt;/p&gt;</span></p>
+<p class="p1"><span class="s1">        &lt;/div&gt;</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1">        &lt;div class="feature-grid"&gt;</span></p>
+<p class="p1"><span class="s1">          &lt;div class="feature"&gt;</span></p>
+<p class="p1"><span class="s1">            &lt;div class="ficon"&gt;✓&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1">            &lt;div class="ftext"&gt;</span></p>
+<p class="p1"><span class="s1">              &lt;p class="ftitle"&gt;This IS for you if…&lt;/p&gt;</span></p>
+<p class="p1"><span class="s1">              &lt;p class="fdesc"&gt;You’re already hosting (or about to), and you want fewer surprises and more control over your space.&lt;/p&gt;</span></p>
+<p class="p1"><span class="s1">            &lt;/div&gt;</span></p>
+<p class="p1"><span class="s1">          &lt;/div&gt;</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1">          &lt;div class="feature"&gt;</span></p>
+<p class="p1"><span class="s1">            &lt;div class="ficon"&gt;✓&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1">            &lt;div class="ftext"&gt;</span></p>
+<p class="p1"><span class="s1">              &lt;p class="ftitle"&gt;You want confidence, not confrontation&lt;/p&gt;</span></p>
+<p class="p1"><span class="s1">              &lt;p class="fdesc"&gt;You want to protect your property without sounding aggressive or awkward with guests.&lt;/p&gt;</span></p>
+<p class="p1"><span class="s1">            &lt;/div&gt;</span></p>
+<p class="p1"><span class="s1">          &lt;/div&gt;</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1">          &lt;div class="feature"&gt;</span></p>
+<p class="p1"><span class="s1">            &lt;div class="ficon"&gt;✓&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1">            &lt;div class="ftext"&gt;</span></p>
+<p class="p1"><span class="s1">              &lt;p class="ftitle"&gt;You value preparation&lt;/p&gt;</span></p>
+<p class="p1"><span class="s1">              &lt;p class="fdesc"&gt;You’d rather be ready before something goes wrong than fix things under pressure.&lt;/p&gt;</span></p>
+<p class="p1"><span class="s1">            &lt;/div&gt;</span></p>
+<p class="p1"><span class="s1">          &lt;/div&gt;</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1">          &lt;div class="feature"&gt;</span></p>
+<p class="p1"><span class="s1">            &lt;div class="ficon"&gt;✕&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1">            &lt;div class="ftext"&gt;</span></p>
+<p class="p1"><span class="s1">              &lt;p class="ftitle"&gt;This is NOT for you if…&lt;/p&gt;</span></p>
+<p class="p1"><span class="s1">              &lt;p class="fdesc"&gt;You prefer bahala-na hosting, hate rules, or only want freebies with no intention to apply anything.&lt;/p&gt;</span></p>
+<p class="p1"><span class="s1">            &lt;/div&gt;</span></p>
+<p class="p1"><span class="s1">          &lt;/div&gt;</span></p>
+<p class="p1"><span class="s1">        &lt;/div&gt;</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1">        &lt;div class="soft-bar"&gt;</span></p>
+<p class="p1"><span class="s1">          &lt;div class="spark"&gt;✦&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1">          &lt;p&gt;No pressure here. This works best when the people in the room actually want clarity.&lt;/p&gt;</span></p>
+<p class="p1"><span class="s1">        &lt;/div&gt;</span></p>
+<p class="p1"><span class="s1">      &lt;/div&gt;</span></p>
+<p class="p1"><span class="s1">    &lt;/section&gt;</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1">    &lt;!-- SECTION: Price --&gt;</span></p>
+<p class="p1"><span class="s1">    &lt;section&gt;</span></p>
+<p class="p1"><span class="s1">      &lt;div class="card"&gt;</span></p>
+<p class="p1"><span class="s1">        &lt;div class="section-head"&gt;</span></p>
+<p class="p1"><span class="s1">          &lt;div class="eyebrow"&gt;Pricing&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1">          &lt;p class="section-title"&gt;How much is it?&lt;/p&gt;</span></p>
+<p class="p1"><span class="s1">          &lt;p class="section-sub"&gt;Short answer: it’s free—and here’s why that’s intentional.&lt;/p&gt;</span></p>
+<p class="p1"><span class="s1">        &lt;/div&gt;</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1">        &lt;div class="feature-grid"&gt;</span></p>
+<p class="p1"><span class="s1">          &lt;div class="feature"&gt;</span></p>
+<p class="p1"><span class="s1">            &lt;div class="ficon"&gt;₱&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1">            &lt;div class="ftext"&gt;</span></p>
+<p class="p1"><span class="s1">              &lt;p class="ftitle"&gt;₱0. Completely free&lt;/p&gt;</span></p>
+<p class="p1"><span class="s1">              &lt;p class="fdesc"&gt;The 1-hour in-person workshop costs nothing. No hidden fees, no surprise charges, no bait-and-switch.&lt;/p&gt;</span></p>
+<p class="p1"><span class="s1">            &lt;/div&gt;</span></p>
+<p class="p1"><span class="s1">          &lt;/div&gt;</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1">          &lt;div class="feature"&gt;</span></p>
+<p class="p1"><span class="s1">            &lt;div class="ficon"&gt;✓&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1">            &lt;div class="ftext"&gt;</span></p>
+<p class="p1"><span class="s1">              &lt;p class="ftitle"&gt;Starter Kit included&lt;/p&gt;</span></p>
+<p class="p1"><span class="s1">              &lt;p class="fdesc"&gt;You’ll receive and start using the Airbnb Starter Kit during the session—no extra cost.&lt;/p&gt;</span></p>
+<p class="p1"><span class="s1">            &lt;/div&gt;</span></p>
+<p class="p1"><span class="s1">          &lt;/div&gt;</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1">          &lt;div class="feature"&gt;</span></p>
+<p class="p1"><span class="s1">            &lt;div class="ficon"&gt;🧭&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1">            &lt;div class="ftext"&gt;</span></p>
+<p class="p1"><span class="s1">              &lt;p class="ftitle"&gt;Why we keep it free&lt;/p&gt;</span></p>
+<p class="p1"><span class="s1">              &lt;p class="fdesc"&gt;This session is meant to give clarity first. If you want more support later, that choice is always yours.&lt;/p&gt;</span></p>
+<p class="p1"><span class="s1">            &lt;/div&gt;</span></p>
+<p class="p1"><span class="s1">          &lt;/div&gt;</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1">          &lt;div class="feature"&gt;</span></p>
+<p class="p1"><span class="s1">            &lt;div class="ficon"&gt;✕&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1">            &lt;div class="ftext"&gt;</span></p>
+<p class="p1"><span class="s1">              &lt;p class="ftitle"&gt;No forced upsell&lt;/p&gt;</span></p>
+<p class="p1"><span class="s1">              &lt;p class="fdesc"&gt;You’ll be invited—not pressured—to continue only if it feels right for you.&lt;/p&gt;</span></p>
+<p class="p1"><span class="s1">            &lt;/div&gt;</span></p>
+<p class="p1"><span class="s1">          &lt;/div&gt;</span></p>
+<p class="p1"><span class="s1">        &lt;/div&gt;</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1">        &lt;div class="soft-bar"&gt;</span></p>
+<p class="p1"><span class="s1">          &lt;div class="spark"&gt;✦&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1">          &lt;p&gt;Free doesn’t mean low-value here. It means we want the right people in the room first.&lt;/p&gt;</span></p>
+<p class="p1"><span class="s1">        &lt;/div&gt;</span></p>
+<p class="p1"><span class="s1">      &lt;/div&gt;</span></p>
+<p class="p1"><span class="s1">    &lt;/section&gt;</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1">    &lt;!-- SECTION: Optional Support --&gt;</span></p>
+<p class="p1"><span class="s1">    &lt;section&gt;</span></p>
+<p class="p1"><span class="s1">      &lt;div class="card"&gt;</span></p>
+<p class="p1"><span class="s1">        &lt;div class="section-head"&gt;</span></p>
+<p class="p1"><span class="s1">          &lt;div class="eyebrow"&gt;Optional next step&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1">          &lt;p class="section-title"&gt;If you want more support, here’s what that looks like&lt;/p&gt;</span></p>
+<p class="p1"><span class="s1">          &lt;p class="section-sub"&gt;No pressure, no awkward pitch—just options if you want help going further.&lt;/p&gt;</span></p>
+<p class="p1"><span class="s1">        &lt;/div&gt;</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1">        &lt;div class="feature-grid"&gt;</span></p>
+<p class="p1"><span class="s1">          &lt;div class="feature"&gt;</span></p>
+<p class="p1"><span class="s1">            &lt;div class="ficon"&gt;30&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1">            &lt;div class="ftext"&gt;</span></p>
+<p class="p1"><span class="s1">              &lt;p class="ftitle"&gt;30-Day Coaching Program&lt;/p&gt;</span></p>
+<p class="p1"><span class="s1">              &lt;p class="fdesc"&gt;We help you turn your one-page Starter Kit into a complete, customized hosting checklist—step by step.&lt;/p&gt;</span></p>
+<p class="p1"><span class="s1">            &lt;/div&gt;</span></p>
+<p class="p1"><span class="s1">          &lt;/div&gt;</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1">          &lt;div class="feature"&gt;</span></p>
+<p class="p1"><span class="s1">            &lt;div class="ficon"&gt;🛠&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1">            &lt;div class="ftext"&gt;</span></p>
+<p class="p1"><span class="s1">              &lt;p class="ftitle"&gt;Done-for-you services&lt;/p&gt;</span></p>
+<p class="p1"><span class="s1">              &lt;p class="fdesc"&gt;If you’d rather not DIY, we can help implement systems for you based on your property and goals.&lt;/p&gt;</span></p>
+<p class="p1"><span class="s1">            &lt;/div&gt;</span></p>
+<p class="p1"><span class="s1">          &lt;/div&gt;</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1">          &lt;div class="feature"&gt;</span></p>
+<p class="p1"><span class="s1">            &lt;div class="ficon"&gt;🤝&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1">            &lt;div class="ftext"&gt;</span></p>
+<p class="p1"><span class="s1">              &lt;p class="ftitle"&gt;You decide&lt;/p&gt;</span></p>
+<p class="p1"><span class="s1">              &lt;p class="fdesc"&gt;You’ll hear about these options only after the workshop—and only if they feel useful to you.&lt;/p&gt;</span></p>
+<p class="p1"><span class="s1">            &lt;/div&gt;</span></p>
+<p class="p1"><span class="s1">          &lt;/div&gt;</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1">          &lt;div class="feature"&gt;</span></p>
+<p class="p1"><span class="s1">            &lt;div class="ficon"&gt;⏸&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1">            &lt;div class="ftext"&gt;</span></p>
+<p class="p1"><span class="s1">              &lt;p class="ftitle"&gt;Totally fine to stop at the workshop&lt;/p&gt;</span></p>
+<p class="p1"><span class="s1">              &lt;p class="fdesc"&gt;Many attendees just take the clarity and tools and run with it. That’s a win too.&lt;/p&gt;</span></p>
+<p class="p1"><span class="s1">            &lt;/div&gt;</span></p>
+<p class="p1"><span class="s1">          &lt;/div&gt;</span></p>
+<p class="p1"><span class="s1">        &lt;/div&gt;</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1">        &lt;div class="soft-bar"&gt;</span></p>
+<p class="p1"><span class="s1">          &lt;div class="spark"&gt;✦&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1">          &lt;p&gt;This part exists to support you—not to push you. You’re always in control of what happens next.&lt;/p&gt;</span></p>
+<p class="p1"><span class="s1">        &lt;/div&gt;</span></p>
+<p class="p1"><span class="s1">      &lt;/div&gt;</span></p>
+<p class="p1"><span class="s1">    &lt;/section&gt;</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1">    &lt;!-- SECTION: Guarantee --&gt;</span></p>
+<p class="p1"><span class="s1">    &lt;section&gt;</span></p>
+<p class="p1"><span class="s1">      &lt;div class="card"&gt;</span></p>
+<p class="p1"><span class="s1">        &lt;div class="section-head"&gt;</span></p>
+<p class="p1"><span class="s1">          &lt;div class="eyebrow"&gt;Reassurance&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1">          &lt;p class="section-title"&gt;A simple, human guarantee&lt;/p&gt;</span></p>
+<p class="p1"><span class="s1">          &lt;p class="section-sub"&gt;This is about clarity, not pressure or performance.&lt;/p&gt;</span></p>
+<p class="p1"><span class="s1">        &lt;/div&gt;</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1">        &lt;div class="feature-grid"&gt;</span></p>
+<p class="p1"><span class="s1">          &lt;div class="feature"&gt;</span></p>
+<p class="p1"><span class="s1">            &lt;div class="ficon"&gt;💬&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1">            &lt;div class="ftext"&gt;</span></p>
+<p class="p1"><span class="s1">              &lt;p class="ftitle"&gt;We check in if you’re unclear&lt;/p&gt;</span></p>
+<p class="p1"><span class="s1">              &lt;p class="fdesc"&gt;If you attend and still feel unsure, we’ll personally follow up to help clarify things.&lt;/p&gt;</span></p>
+<p class="p1"><span class="s1">            &lt;/div&gt;</span></p>
+<p class="p1"><span class="s1">          &lt;/div&gt;</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1">          &lt;div class="feature"&gt;</span></p>
+<p class="p1"><span class="s1">            &lt;div class="ficon"&gt;🧘&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1">            &lt;div class="ftext"&gt;</span></p>
+<p class="p1"><span class="s1">              &lt;p class="ftitle"&gt;No scripts. No selling tricks.&lt;/p&gt;</span></p>
+<p class="p1"><span class="s1">              &lt;p class="fdesc"&gt;You won’t be cornered, pressured, or talked into anything you don’t want.&lt;/p&gt;</span></p>
+<p class="p1"><span class="s1">            &lt;/div&gt;</span></p>
+<p class="p1"><span class="s1">          &lt;/div&gt;</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1">          &lt;div class="feature"&gt;</span></p>
+<p class="p1"><span class="s1">            &lt;div class="ficon"&gt;🎯&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1">            &lt;div class="ftext"&gt;</span></p>
+<p class="p1"><span class="s1">              &lt;p class="ftitle"&gt;The goal is simple&lt;/p&gt;</span></p>
+<p class="p1"><span class="s1">              &lt;p class="fdesc"&gt;You leave the session more confident than when you arrived. That’s the win.&lt;/p&gt;</span></p>
+<p class="p1"><span class="s1">            &lt;/div&gt;</span></p>
+<p class="p1"><span class="s1">          &lt;/div&gt;</span></p>
+<p class="p1"><span class="s1">        &lt;/div&gt;</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1">        &lt;div class="soft-bar"&gt;</span></p>
+<p class="p1"><span class="s1">          &lt;div class="spark"&gt;✦&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1">          &lt;p&gt;If you don’t feel more prepared after this, we take that seriously.&lt;/p&gt;</span></p>
+<p class="p1"><span class="s1">        &lt;/div&gt;</span></p>
+<p class="p1"><span class="s1">      &lt;/div&gt;</span></p>
+<p class="p1"><span class="s1">    &lt;/section&gt;</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1">    &lt;!-- SECTION: FAQ --&gt;</span></p>
+<p class="p1"><span class="s1">    &lt;section&gt;</span></p>
+<p class="p1"><span class="s1">      &lt;div class="card"&gt;</span></p>
+<p class="p1"><span class="s1">        &lt;div class="section-head"&gt;</span></p>
+<p class="p1"><span class="s1">          &lt;div class="eyebrow"&gt;Quick answers&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1">          &lt;p class="section-title"&gt;Frequently asked questions&lt;/p&gt;</span></p>
+<p class="p1"><span class="s1">          &lt;p class="section-sub"&gt;If you’re wondering about it, chances are someone else is too.&lt;/p&gt;</span></p>
+<p class="p1"><span class="s1">        &lt;/div&gt;</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1">        &lt;details class="feature" open&gt;</span></p>
+<p class="p1"><span class="s1">          &lt;summary class="ftitle" style="cursor:pointer;"&gt;Do I need prior Airbnb experience?&lt;/summary&gt;</span></p>
+<p class="p1"><span class="s1">          &lt;p class="fdesc"&gt;No. This works whether you’re already hosting or still preparing your first listing. We adjust the examples so both beginners and current hosts get value.&lt;/p&gt;</span></p>
+<p class="p1"><span class="s1">        &lt;/details&gt;</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1">        &lt;details class="feature"&gt;</span></p>
+<p class="p1"><span class="s1">          &lt;summary class="ftitle" style="cursor:pointer;"&gt;Is this really free?&lt;/summary&gt;</span></p>
+<p class="p1"><span class="s1">          &lt;p class="fdesc"&gt;Yes. The 1-hour workshop and the Airbnb Starter Kit are completely free. There’s no payment required to attend.&lt;/p&gt;</span></p>
+<p class="p1"><span class="s1">        &lt;/details&gt;</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1">        &lt;details class="feature"&gt;</span></p>
+<p class="p1"><span class="s1">          &lt;summary class="ftitle" style="cursor:pointer;"&gt;Will there be selling during the session?&lt;/summary&gt;</span></p>
+<p class="p1"><span class="s1">          &lt;p class="fdesc"&gt;No hard selling. We’ll mention optional support only at the end, and only for those who ask or want help implementing faster.&lt;/p&gt;</span></p>
+<p class="p1"><span class="s1">        &lt;/details&gt;</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1">        &lt;details class="feature"&gt;</span></p>
+<p class="p1"><span class="s1">          &lt;summary class="ftitle" style="cursor:pointer;"&gt;Can I bring a partner or co-host?&lt;/summary&gt;</span></p>
+<p class="p1"><span class="s1">          &lt;p class="fdesc"&gt;Yes, as long as they register separately. We keep seats limited so everyone gets proper attention.&lt;/p&gt;</span></p>
+<p class="p1"><span class="s1">        &lt;/details&gt;</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1">        &lt;details class="feature"&gt;</span></p>
+<p class="p1"><span class="s1">          &lt;summary class="ftitle" style="cursor:pointer;"&gt;What should I bring?&lt;/summary&gt;</span></p>
+<p class="p1"><span class="s1">          &lt;p class="fdesc"&gt;Just yourself, a pen, and your questions. If you already have a listing, bring notes or screenshots for reference.&lt;/p&gt;</span></p>
+<p class="p1"><span class="s1">        &lt;/details&gt;</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1">        &lt;details class="feature"&gt;</span></p>
+<p class="p1"><span class="s1">          &lt;summary class="ftitle" style="cursor:pointer;"&gt;What if I can’t make it last minute?&lt;/summary&gt;</span></p>
+<p class="p1"><span class="s1">          &lt;p class="fdesc"&gt;Please let us know early so we can give your seat to someone else. Seats are intentionally limited.&lt;/p&gt;</span></p>
+<p class="p1"><span class="s1">        &lt;/details&gt;</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1">        &lt;div class="soft-bar"&gt;</span></p>
+<p class="p1"><span class="s1">          &lt;div class="spark"&gt;✦&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1">          &lt;p&gt;If you still have questions after this, you can message us directly before registering.&lt;/p&gt;</span></p>
+<p class="p1"><span class="s1">        &lt;/div&gt;</span></p>
+<p class="p1"><span class="s1">      &lt;/div&gt;</span></p>
+<p class="p1"><span class="s1">    &lt;/section&gt;</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1">    &lt;!-- SECTION: Steps --&gt;</span></p>
+<p class="p1"><span class="s1">    &lt;section&gt;</span></p>
+<p class="p1"><span class="s1">      &lt;div class="card"&gt;</span></p>
+<p class="p1"><span class="s1">        &lt;div class="section-head"&gt;</span></p>
+<p class="p1"><span class="s1">          &lt;div class="eyebrow"&gt;How it works&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1">          &lt;p class="section-title"&gt;How to join (3 easy steps)&lt;/p&gt;</span></p>
+<p class="p1"><span class="s1">          &lt;p class="section-sub"&gt;Simple, low-friction, no hoops to jump through.&lt;/p&gt;</span></p>
+<p class="p1"><span class="s1">        &lt;/div&gt;</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1">        &lt;div class="feature-grid"&gt;</span></p>
+<p class="p1"><span class="s1">          &lt;div class="feature"&gt;</span></p>
+<p class="p1"><span class="s1">            &lt;div class="ficon"&gt;1&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1">            &lt;div class="ftext"&gt;</span></p>
+<p class="p1"><span class="s1">              &lt;p class="ftitle"&gt;Reserve your free seat&lt;/p&gt;</span></p>
+<p class="p1"><span class="s1">              &lt;p class="fdesc"&gt;Fill out the short form below to save your spot. Seats are limited on purpose.&lt;/p&gt;</span></p>
+<p class="p1"><span class="s1">            &lt;/div&gt;</span></p>
+<p class="p1"><span class="s1">          &lt;/div&gt;</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1">          &lt;div class="feature"&gt;</span></p>
+<p class="p1"><span class="s1">            &lt;div class="ficon"&gt;2&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1">            &lt;div class="ftext"&gt;</span></p>
+<p class="p1"><span class="s1">              &lt;p class="ftitle"&gt;Attend the 1-hour session&lt;/p&gt;</span></p>
+<p class="p1"><span class="s1">              &lt;p class="fdesc"&gt;Show up in person, listen, ask questions, and start building your checklist.&lt;/p&gt;</span></p>
+<p class="p1"><span class="s1">            &lt;/div&gt;</span></p>
+<p class="p1"><span class="s1">          &lt;/div&gt;</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1">          &lt;div class="feature"&gt;</span></p>
+<p class="p1"><span class="s1">            &lt;div class="ficon"&gt;3&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1">            &lt;div class="ftext"&gt;</span></p>
+<p class="p1"><span class="s1">              &lt;p class="ftitle"&gt;Leave with clarity&lt;/p&gt;</span></p>
+<p class="p1"><span class="s1">              &lt;p class="fdesc"&gt;Walk away knowing exactly what to fix, what to keep, and what to stop worrying about.&lt;/p&gt;</span></p>
+<p class="p1"><span class="s1">            &lt;/div&gt;</span></p>
+<p class="p1"><span class="s1">          &lt;/div&gt;</span></p>
+<p class="p1"><span class="s1">        &lt;/div&gt;</span></p>
+<p class="p1"><span class="s1">      &lt;/div&gt;</span></p>
+<p class="p1"><span class="s1">    &lt;/section&gt;</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1">    &lt;!-- CTA / RESERVATION --&gt;</span></p>
+<p class="p1"><span class="s1">    &lt;section id="reserve"&gt;</span></p>
+<p class="p1"><span class="s1">      &lt;div class="card cta"&gt;</span></p>
+<p class="p1"><span class="s1">        &lt;div class="section-head"&gt;</span></p>
+<p class="p1"><span class="s1">          &lt;div class="eyebrow"&gt;Limited seats&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1">          &lt;p class="section-title"&gt;Reserve your free seat&lt;/p&gt;</span></p>
+<p class="p1"><span class="s1">          &lt;p class="section-sub"&gt;If hosting confidence matters to you, this is worth one hour.&lt;/p&gt;</span></p>
+<p class="p1"><span class="s1">        &lt;/div&gt;</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1">        &lt;form action="#" method="post"&gt;</span></p>
+<p class="p1"><span class="s1">          &lt;div class="field"&gt;</span></p>
+<p class="p1"><span class="s1">            &lt;label for="name"&gt;Full Name&lt;/label&gt;</span></p>
+<p class="p1"><span class="s1">            &lt;input id="name" name="name" placeholder="Your name" /&gt;</span></p>
+<p class="p1"><span class="s1">          &lt;/div&gt;</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1">          &lt;div class="field"&gt;</span></p>
+<p class="p1"><span class="s1">            &lt;label for="phone"&gt;Mobile Number&lt;/label&gt;</span></p>
+<p class="p1"><span class="s1">            &lt;input id="phone" name="phone" placeholder="09xx xxx xxxx" /&gt;</span></p>
+<p class="p1"><span class="s1">          &lt;/div&gt;</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1">          &lt;div class="field"&gt;</span></p>
+<p class="p1"><span class="s1">            &lt;label for="email"&gt;Email (optional)&lt;/label&gt;</span></p>
+<p class="p1"><span class="s1">            &lt;input id="email" name="email" placeholder="you@email.com" /&gt;</span></p>
+<p class="p1"><span class="s1">          &lt;/div&gt;</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1">          &lt;div class="field"&gt;</span></p>
+<p class="p1"><span class="s1">            &lt;label for="status"&gt;Hosting status&lt;/label&gt;</span></p>
+<p class="p1"><span class="s1">            &lt;select id="status" name="status"&gt;</span></p>
+<p class="p1"><span class="s1">              &lt;option&gt;Already hosting&lt;/option&gt;</span></p>
+<p class="p1"><span class="s1">              &lt;option&gt;Starting soon&lt;/option&gt;</span></p>
+<p class="p1"><span class="s1">              &lt;option&gt;Just exploring&lt;/option&gt;</span></p>
+<p class="p1"><span class="s1">            &lt;/select&gt;</span></p>
+<p class="p1"><span class="s1">          &lt;/div&gt;</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1">          &lt;div class="hero-actions"&gt;</span></p>
+<p class="p1"><span class="s1">            &lt;button class="btn" type="submit"&gt;Reserve My Seat&lt;/button&gt;</span></p>
+<p class="p1"><span class="s1">            &lt;span class="subtle-tag"&gt;₱0 • Free • In-person&lt;/span&gt;</span></p>
+<p class="p1"><span class="s1">          &lt;/div&gt;</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1">          &lt;div class="fineprint"&gt;Once seats are filled, registration closes automatically.&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1">        &lt;/form&gt;</span></p>
+<p class="p1"><span class="s1">      &lt;/div&gt;</span></p>
+<p class="p1"><span class="s1">    &lt;/section&gt;</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1">    &lt;footer&gt;</span></p>
+<p class="p1"><span class="s1">      &lt;div&gt;© &lt;span id="y"&gt;&lt;/span&gt; A Must-Have AirBNB Starter Kit&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1">      &lt;div style="margin-top:6px;"&gt;For workshop details (venue/date/time), plug your exact info here.&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1">    &lt;/footer&gt;</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1">  &lt;/main&gt;</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1">  &lt;!-- Bottom bar CTA --&gt;</span></p>
+<p class="p1"><span class="s1">  &lt;div class="bottombar"&gt;</span></p>
+<p class="p1"><span class="s1">    &lt;div class="bottombar-inner"&gt;</span></p>
+<p class="p1"><span class="s1">      &lt;div&gt;</span></p>
+<p class="p1"><span class="s1">        &lt;small&gt;Free workshop • limited seats&lt;/small&gt;</span></p>
+<p class="p1"><span class="s1">      &lt;/div&gt;</span></p>
+<p class="p1"><span class="s1">      &lt;a class="btn" href="#reserve"&gt;Reserve Seat&lt;/a&gt;</span></p>
+<p class="p1"><span class="s1">    &lt;/div&gt;</span></p>
+<p class="p1"><span class="s1">  &lt;/div&gt;</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1">  &lt;script&gt;</span></p>
+<p class="p1"><span class="s1">    document.getElementById('y').textContent = new Date().getFullYear();</span></p>
+<p class="p1"><span class="s1">  &lt;/script&gt;</span></p>
+<p class="p1"><span class="s1">&lt;/body&gt;</span></p>
+<p class="p1"><span class="s1">&lt;/html&gt;</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p2"><span class="s1"></span><br></p>
+</body>
+</html>
